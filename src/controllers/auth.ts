@@ -4,7 +4,7 @@ import bcrypt from 'bcrypt';
 import mongoose from 'mongoose';
 import jwt from 'jsonwebtoken';
 
-export const register = async (req: Request, res: Response) => {
+export const createNewUser = async (req: Request, res: Response): Promise<void> => {
     const { email, password, name } = req.body;
 
     if (!email || !password || !name) {
@@ -47,7 +47,7 @@ export const register = async (req: Request, res: Response) => {
     }
 };
 
-export const login = async (req: Request, res: Response) => {
+export const authUser = async (req: Request, res: Response): Promise<void> => {
     const { email, password } = req.body;
 
     if (!email || !password) {
@@ -92,22 +92,6 @@ export const login = async (req: Request, res: Response) => {
             user: { userId: user._id, email: user.email, name: user.name },
         },
         error: null,
-    });
-};
-
-export const createNewUser = (req: Request, res: Response): void => {
-    res.status(201).json({
-        success: true,
-        data: {},
-        error: null
-    });
-};
-
-export const authUser = (req: Request, res: Response): void => {
-    res.status(200).json({
-        success: true,
-        data: {},
-        error: null
     });
 };
 
