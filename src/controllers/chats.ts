@@ -64,11 +64,3 @@ export const getChat = async (req: Request, res: Response): Promise<void> => {
 export const deleteChat = (req: Request, res: Response): void => {
     res.status(204).end();
 };
-
-export const sendMessage = (req: Request, res: Response): void => {
-    res.status(201).json({
-        success: true,
-        data: {},
-        error: null
-    });
-};
