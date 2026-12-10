@@ -6,12 +6,14 @@ import {
     listDocuments,
     uploadDocument,
 } from '../controllers/documents.js';
+import multer from 'multer';
 
+const upload = multer({ dest: 'uploads/' });
 const documentsRouter = Router();
 
 documentsRouter.use(auth);
 
-documentsRouter.post('/', uploadDocument);
+documentsRouter.post('/', upload.single('file'), uploadDocument);
 documentsRouter.get('/', listDocuments);
 documentsRouter.get('/:id', getDocument);
 documentsRouter.delete('/:id', deleteDocument);

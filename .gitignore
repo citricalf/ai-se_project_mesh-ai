@@ -17,3 +17,6 @@ dist
 
 # Secrets
 .env
+
+# Document uploads
+uploads
