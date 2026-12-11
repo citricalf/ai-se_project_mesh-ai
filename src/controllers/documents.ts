@@ -5,6 +5,7 @@ import { chunkText } from '../utils/chunk.js';
 import { createEmbedding } from '../utils/embeddings.js';
 import { PDFParse } from 'pdf-parse';
 import { readFileSync } from 'fs';
+import mongoose from 'mongoose';
 
 export const uploadDocument = async (req: Request, res: Response): Promise<void> => {
     if (!req.file) {
@@ -68,6 +69,30 @@ export const getDocument = (req: Request, res: Response): void => {
     });
 };
 
-export const deleteDocument = (req: Request, res: Response): void => {
+export const deleteDocument = async (req: Request, res: Response): Promise<void> => {
+    const documentId = req.params.id;
+    if (!mongoose.isValidObjectId(documentId)) {
+        res.status(400).json({
+            success: false,
+            data: null,
+            error: { message: 'Invalid document ID' },
+        });
+        return;
+    }
+    
+    const document = await Document.findOneAndDelete({
+        _id: documentId,
+        userId: req.user!.userId,
+    });
+    
+    if (!document) {
+        res.status(404).json({
+            success: false,
+            data: null,
+            error: { message: 'Document not found' },
+        });
+        return;
+    }
+
     res.status(204).end();
 };

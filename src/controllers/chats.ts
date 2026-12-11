@@ -1,6 +1,7 @@
 import type { Request, Response } from 'express';
 import Chat from '../models/chat.js';
 import Message from '../models/message.js';
+import mongoose from 'mongoose';
 
 export const listChats = async (req: Request, res: Response): Promise<void> => {
     const chats = await Chat.find({ userId: req.user!.userId });
@@ -61,6 +62,30 @@ export const getChat = async (req: Request, res: Response): Promise<void> => {
     });
 };
 
-export const deleteChat = (req: Request, res: Response): void => {
+export const deleteChat = async (req: Request, res: Response): Promise<void> => {
+    const chatId = req.params.id;
+    if (!mongoose.isValidObjectId(chatId)) {
+        res.status(400).json({
+            success: false,
+            data: null,
+            error: { message: 'Invalid chat ID' },
+        });
+        return;
+    }
+
+    const chat = await Chat.findOneAndDelete({
+        _id: chatId,
+        userId: req.user!.userId,
+    });
+
+    if (!chat) {
+        res.status(404).json({
+            success: false,
+            data: null,
+            error: { message: 'Chat not found' },
+        });
+        return;
+    }
+    
     res.status(204).end();
 };

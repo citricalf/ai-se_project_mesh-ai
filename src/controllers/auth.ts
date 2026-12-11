@@ -39,7 +39,7 @@ export const createNewUser = async (req: Request, res: Response): Promise<void> 
             res.status(409).json({
                 success: false,
                 data: null,
-                error: { message: 'User already exists' },
+                error: { message: 'Email is already in use' },
             });
             return;
         }
@@ -95,15 +95,21 @@ export const authUser = async (req: Request, res: Response): Promise<void> => {
     });
 };
 
-export const getCurrentUser = (req: Request, res: Response): void => {
+export const getCurrentUser = async (req: Request, res: Response): Promise<void> => {
+    const user = await User.findById(req.user!.userId).select('-password');
+
+    if (!user) {
+        res.status(404).json({
+            success: false,
+            data: null,
+            error: { message: 'User not found' },
+        });
+        return;
+    }
+
     res.status(200).json({
         success: true,
-        data: {
-            userId: "user_001",
-            email: "user@example.com",
-            name: "John Doe",
-            createdAt: "2026-01-01T00:00:00Z"
-        },
-        error: null
+        data: { userId: user._id, email: user.email, name: user.name },
+        error: null,
     });
 };
