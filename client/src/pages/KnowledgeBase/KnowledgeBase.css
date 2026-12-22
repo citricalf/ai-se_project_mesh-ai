@@ -1,3 +1,14 @@
+.knowledge-base__document-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.knowledge-base__document {
+  display: inline-flex;
+  align-items: center;
+}
+
 .knowledge-base__save-button {
   background-color: #1c1c1c;
 }

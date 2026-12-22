@@ -1,12 +1,28 @@
 import "./KnowledgeBase.css";
-import { useState } from "react";
-import type { KnowledgeDoc } from "../../utils/api";
+import { useEffect, useState } from "react";
+import { getDocuments, type KnowledgeDoc } from "../../utils/api";
 import UploadArea from "../../components/UploadArea/UploadArea";
+import deleteIcon from "../../assets/Vector.svg";
 
 export default function KnowledgeBase() {
     const [documents, setDocuments] = useState<KnowledgeDoc[]>([]);
     const [isLoading, setIsLoading] = useState<boolean>(true);
     const [error, setError] = useState<string | null>(null);
+
+    useEffect(() => {
+        const load = async () => {
+            try {
+                const res = await getDocuments();
+                setDocuments(res.data || []);
+            } catch {
+                setError("Failed to load documents.");
+            } finally {
+                setIsLoading(false);
+            }
+        };
+
+        load();
+    }, []);
 
     const handleFileSelect = (file: File) => {
         const newDoc: KnowledgeDoc = {
@@ -25,7 +41,22 @@ export default function KnowledgeBase() {
         <section className="knowledge-base__content">
             <p>Upload documents (PDF)</p>
             <UploadArea onFileSelect={handleFileSelect} />
-            <div className="knowledge-base__document-list"></div>
+            <div className="knowledge-base__document-list">
+                {!isLoading && !error && documents.length > 0 && (
+                    documents.map((doc) => (
+                        <div className="knowledge-base__document" key={doc._id}>
+                            <span>{doc.fileName}</span>
+                            <button
+                                className="knowledge-base__delete-button"
+                                type="button"
+                                aria-label={`Delete ${doc.fileName}`}
+                            >
+                                <img src={deleteIcon} alt="" />
+                            </button>
+                        </div>
+                    ))
+                )}
+            </div>
             <button className="knowledge-base__save-button" type="button">
             Save
             </button>
