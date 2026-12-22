@@ -42,6 +42,15 @@ export default function KnowledgeBase() {
             <p>Upload documents (PDF)</p>
             <UploadArea onFileSelect={handleFileSelect} />
             <div className="knowledge-base__document-list">
+                {isLoading && (
+                    <p>Loading documents...</p>
+                )}
+                {!isLoading && error && (
+                    <p>{error}</p>
+                )}
+                {!isLoading && !error && documents.length === 0 && (
+                    <p>No documents yet.</p>
+                )}
                 {!isLoading && !error && documents.length > 0 && (
                     documents.map((doc) => (
                         <div className="knowledge-base__document" key={doc._id}>
