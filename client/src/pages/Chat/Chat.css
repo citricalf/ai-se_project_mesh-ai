@@ -27,6 +27,15 @@
   background: #9679d933;
 }
 
+.chat__title-input {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 8px 12px;
+  border: 1px solid #9679d966;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
 .chat__sidebar-message {
   font-size: 14px;
 }
