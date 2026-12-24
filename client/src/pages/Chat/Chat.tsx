@@ -1,5 +1,6 @@
 import "./Chat.css";
 import { useEffect, useState } from "react";
+import { useOutletContext } from "react-router-dom";
 import ReactMarkdown from "react-markdown";
 import {
     createChat,
@@ -11,7 +12,14 @@ import {
 } from "../../utils/api";
 import errorIcon from "../../assets/error.svg";
 
+type MobileContext = {
+  isMobileMenuOpen: boolean;
+  setIsMobileMenuOpen: (open: boolean) => void;
+};
+
 export default function Chat() {
+  const { isMobileMenuOpen, setIsMobileMenuOpen } = useOutletContext<MobileContext>();
+  
   const [chats, setChats] = useState<ChatType[]>([]);
   const [activeChatId, setActiveChatId] = useState<string | null>(null);
   const [chatsError, setChatsError] = useState<string | null>(null);
@@ -70,6 +78,7 @@ export default function Chat() {
             if (res.data) {
                 setChats((prev) => [res.data!, ...prev]);
                 setActiveChatId(res.data._id);
+                setIsMobileMenuOpen(false);
             }
         } catch {
             setChatsError("Failed to create chat.");
@@ -120,7 +129,11 @@ export default function Chat() {
 
     return (
         <div className="chat">
-            <aside className="chat__sidebar">
+            <aside
+                className={`chat__sidebar${
+                    isMobileMenuOpen ? " chat__sidebar_open" : ""
+                }`}
+            >
             <button
                 className="chat__new-btn"
                 type="button"
@@ -158,7 +171,10 @@ export default function Chat() {
                             ? 'chat__item chat__item_active'
                             : 'chat__item'
                         }
-                        onClick={() => setActiveChatId(c._id)}
+                        onClick={() => {
+                            setActiveChatId(c._id);
+                            setIsMobileMenuOpen(false);
+                        }}
                     >
                         {c.title}
                     </li>
@@ -175,7 +191,10 @@ export default function Chat() {
                         <button
                             className="chat__welcome-button"
                             type="button"
-                            onClick={() => setIsCreatingChat(true)}
+                            onClick={() => {
+                                setIsCreatingChat(true);
+                                setIsMobileMenuOpen(true);
+                            }}
                         >
                             Start New Chat
                         </button>
