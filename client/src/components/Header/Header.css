@@ -1,0 +1,46 @@
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  padding: 0 40px;
+  font-family: "Work Sans", Arial, Helvetica, sans-serif;
+}
+
+.header__logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #1c1c1c;
+  font-family: "Space Grotesk", "Work Sans", Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.header__logo-image {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+.header__nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.header__nav-link {
+  display: flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: #1c1c1c;
+  text-decoration: none;
+}
+
+.header__nav-link_active {
+  background: #9679d933;
+  font-weight: 700;
+}

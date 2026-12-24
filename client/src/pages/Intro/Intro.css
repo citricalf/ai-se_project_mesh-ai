@@ -1,0 +1,70 @@
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-grow: 1;
+  justify-content: center;
+  margin: 0 auto;
+  width: 670px;
+  min-height: 100vh;
+  font-family: "Work Sans", Arial, Helvetica, sans-serif;
+}
+
+.intro__title {
+  display: flex;
+  align-items: center;
+  font-family: "Space Grotesk", "Work Sans", Arial, Helvetica, sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+}
+
+.intro__title-logo {
+  width: 38px;
+  height: 45px;
+  margin-left: 5px;
+  margin-bottom: 5px;
+}
+
+.intro__features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+.intro__feature {
+  display: flex;
+  flex-direction: column;
+  width: 210px;
+  height: 236px;
+  padding: 15px 12px;
+  border-radius: 16px;
+  background: #f6f3ff;
+}
+
+.intro__feature-icon {
+  width: 106px;
+  height: 106px;
+}
+
+.intro__feature-text {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.intro__prompt {
+  margin-bottom: 16px;
+  font-size: 20px;
+}
+
+.intro__start-button {
+  width: 77px;
+  height: 44px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1c1c1c;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 500;
+}
