@@ -265,3 +265,32 @@
   padding: 2px 5px;
   border-radius: 4px;
 }
+
+@media (max-width: 1200px) {
+  .chat__sidebar {
+    position: fixed;
+    top: 47px; /* match header height */
+    left: 0;
+    bottom: 116px; /* leave room for the bottom navigation links */
+    width: 75%;
+    max-width: 255px;
+    z-index: 102;
+    background: #fff;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    margin-left: 0;
+    padding: 0 12px;
+    border-right: 1px solid rgb(0 0 0 / 0.1);
+  }
+
+  .chat__sidebar_open {
+    transform: translateX(0);
+  }
+
+  .chat__welcome-button {
+    margin-top: 32px;
+  }
+}
