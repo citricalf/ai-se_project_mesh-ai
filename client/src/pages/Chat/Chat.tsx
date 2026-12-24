@@ -1,6 +1,8 @@
 import "./Chat.css";
 import { useEffect, useState } from "react";
+import ReactMarkdown from "react-markdown";
 import { createChat, getChat, getChats, type Chat as ChatType, type Message} from "../../utils/api";
+import errorIcon from "../../assets/error.svg";
 
 export default function Chat() {
   const [chats, setChats] = useState<ChatType[]>([]);
@@ -28,6 +30,26 @@ export default function Chat() {
 
         load();
     }, []);
+
+    useEffect(() => {
+        if (!activeChatId) return;
+
+        const load = async () => {
+            setMessages([]);
+            setMessagesError("");
+            setIsLoadingMessages(true);
+            try {
+                const res = await getChat(activeChatId);
+                setMessages(res.data?.messages || []);
+            } catch {
+                setMessagesError('Failed to load messages.');
+            } finally {
+                setIsLoadingMessages(false);
+            }
+        };
+
+        load();
+    }, [activeChatId]);
 
     const handleCreateChat = async () => {
         const title = newChatTitle.trim() || "New Chat";
@@ -93,7 +115,74 @@ export default function Chat() {
             </ul>
             </aside>
 
-            <div className="chat__main">{/* message area — coming next lesson */}</div>
+            <div className="chat__main">
+                {!messagesError && !isLoadingMessages && !activeChatId && (
+                    <div className="chat__no-messages">
+                        <h2 className="chat__welcome-title">
+                            Create a new chat or select an existing one to start the conversation
+                        </h2>
+                        <button
+                            className="chat__welcome-button"
+                            type="button"
+                            onClick={() => setIsCreatingChat(true)}
+                        >
+                            Start New Chat
+                        </button>
+                    </div>
+                )}
+                
+                {!messagesError && !isLoadingMessages && activeChatId && messages.length === 0 && (
+                    <div className="chat__no-messages">
+                        <h2 className="chat__conversation-title">
+                            Ask a question below
+                            <br />
+                            to start the conversation
+                        </h2>
+                    </div>
+                )}
+
+                {activeChatId && isLoadingMessages && (
+                    <div className="chat__loading">
+                        <p>Loading...</p>
+                    </div>
+                )}
+
+                {activeChatId && messagesError && (
+                    <div className="chat__error" role="alert">
+                        <img className="chat__error-icon" src={errorIcon} alt="" />
+                        <h2 className="chat__error-title">
+                            Looks like something went wrong
+                        </h2>
+                        <p className="chat__error-message">
+                            Try reloading the page or creating the chat again
+                        </p>
+                        <button className="chat__error-link" type="button" aria-label="Error link">
+                            Go to the Main Page
+                        </button>
+                    </div>
+                )}
+
+                {activeChatId && !isLoadingMessages && !messagesError && (
+                    <ul className="chat__messages">
+                        {messages.map((msg) => (
+                            <li
+                                key={msg._id}
+                                className={
+                                    msg.role === "user"
+                                        ? "chat__message chat__message_user"
+                                        : "chat__message chat__message_assistant"
+                                }
+                            >
+                                {msg.role === "user" ? (
+                                    msg.content
+                                ) : (
+                                    <ReactMarkdown>{msg.content}</ReactMarkdown>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </div>
         </div>
     );
 }
