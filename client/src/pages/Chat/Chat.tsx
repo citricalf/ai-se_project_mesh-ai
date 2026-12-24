@@ -1,7 +1,14 @@
 import "./Chat.css";
 import { useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
-import { createChat, getChat, getChats, type Chat as ChatType, type Message} from "../../utils/api";
+import {
+    createChat,
+    getChat,
+    getChats,
+    sendMessage,
+    type Chat as ChatType,
+    type Message,
+} from "../../utils/api";
 import errorIcon from "../../assets/error.svg";
 
 export default function Chat() {
@@ -15,6 +22,8 @@ export default function Chat() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoadingMessages, setIsLoadingMessages] = useState<boolean>(false);
   const [messagesError, setMessagesError] = useState<string>("");
+  const [input, setInput] = useState<string>("");
+  const [isSending, setIsSending] = useState<boolean>(false);
 
     useEffect(() => {
         const load = async () => {
@@ -64,6 +73,48 @@ export default function Chat() {
             }
         } catch {
             setChatsError("Failed to create chat.");
+        }
+    };
+
+    const handleSend = async () => {
+        const text = input.trim();
+        if (!text || !activeChatId || isSending) return;
+
+        const userMessage: Message = {
+            _id: Date.now().toString(),
+            chatId: activeChatId,
+            role: "user",
+            content: text,
+            createdAt: new Date().toISOString(),
+        };
+
+        setMessages((prev) => [...prev, userMessage]);
+        setInput("");
+        setIsSending(true);
+
+        try {
+            const res = await sendMessage(activeChatId, text);
+            if (res.data) {
+                setMessages((prev) => [...prev, res.data!]);
+            }
+        } catch {
+            const errorMessage: Message = {
+                _id: Date.now().toString(),
+                chatId: activeChatId,
+                role: "assistant",
+                content: "Something went wrong. Please try again.",
+                createdAt: new Date().toISOString(),
+            };
+            setMessages((prev) => [...prev, errorMessage]);
+        } finally {
+            setIsSending(false);
+        }
+    };
+
+    const handleKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        handleSend();
         }
     };
 
@@ -187,12 +238,18 @@ export default function Chat() {
                             <textarea
                                 className="chat__input"
                                 placeholder="Ask any question"
+                                value={input}
+                                onChange={(e) => setInput(e.target.value)}
+                                onKeyDown={handleKeyDown}
+                                disabled={isSending}
                                 rows={1}
                             />
                             <button
                                 className="chat__send"
                                 type="button"
                                 aria-label="Send message"
+                                onClick={handleSend}
+                                disabled={isSending || !input.trim()}
                             ></button>
                         </div>
                     </>
