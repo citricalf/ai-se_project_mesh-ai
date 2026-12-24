@@ -68,3 +68,7 @@
   font-size: 18px;
   font-weight: 500;
 }
+
+.intro__start-button:hover {
+  background-image: linear-gradient(#9679d900, #9679d966);
+}
