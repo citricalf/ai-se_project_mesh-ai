@@ -163,24 +163,39 @@ export default function Chat() {
                 )}
 
                 {activeChatId && !isLoadingMessages && !messagesError && (
-                    <ul className="chat__messages">
-                        {messages.map((msg) => (
-                            <li
-                                key={msg._id}
-                                className={
-                                    msg.role === "user"
-                                        ? "chat__message chat__message_user"
-                                        : "chat__message chat__message_assistant"
-                                }
-                            >
-                                {msg.role === "user" ? (
-                                    msg.content
-                                ) : (
-                                    <ReactMarkdown>{msg.content}</ReactMarkdown>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
+                    <>
+                        <ul className="chat__messages">
+                            {messages.map((msg) => (
+                                <li
+                                    key={msg._id}
+                                    className={
+                                        msg.role === "user"
+                                            ? "chat__message chat__message_user"
+                                            : "chat__message chat__message_assistant"
+                                    }
+                                >
+                                    {msg.role === "user" ? (
+                                        msg.content
+                                    ) : (
+                                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+
+                        <div className="chat__input-bar">
+                            <textarea
+                                className="chat__input"
+                                placeholder="Ask any question"
+                                rows={1}
+                            />
+                            <button
+                                className="chat__send"
+                                type="button"
+                                aria-label="Send message"
+                            ></button>
+                        </div>
+                    </>
                 )}
             </div>
         </div>

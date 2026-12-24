@@ -154,6 +154,42 @@
   margin: 0 auto;
 }
 
+.chat__input-bar {
+  position: relative;
+  width: min(670px, calc(100% - 48px));
+  flex-shrink: 0;
+  margin: 0 auto 24px;
+}
+
+.chat__input {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 10px 16px;
+  border: 1px solid #1c1c1c4d;
+  border-radius: 8px;
+  font-size: 14px;
+  resize: none;
+}
+
+.chat__input::placeholder {
+  color: #1c1c1c80;
+}
+
+.chat__send {
+  position: absolute;
+  top: 10px;
+  right: 18px;
+  width: 24px;
+  height: 24px;
+  background: url("../../assets/send.svg") center / contain no-repeat;
+  opacity: 50%;
+}
+
+.chat__send:hover {
+  opacity: 100%;
+}
+
 .chat__message_user {
   align-self: flex-end;
   background: #1c1c1c0d;
